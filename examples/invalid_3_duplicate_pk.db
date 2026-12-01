@@ -1,0 +1,14 @@
+table Item {
+    id: int primary
+    name: string required
+}
+
+record Item {
+    id = 1
+    name = "First"
+}
+
+record Item {
+    id = 1
+    name = "Duplicate"
+}

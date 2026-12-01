@@ -1,0 +1,35 @@
+Database:
+    (elements+=Table | elements+=Record)+;
+
+Table:
+    'table' name=ID '{' (columns+=Column | foreign_keys+=ForeignKey)* '}';
+
+Column:
+    name=ID ':' type=DataType modifiers*=ColumnModifier;
+
+ColumnModifier:
+    'primary' | 'required' | 'optional';
+
+DataType:
+    'int' | 'string' | 'float' | 'bool';
+
+ForeignKey:
+    'foreign' source_column=[Column] '->' target_table=[Table] '.' target_column=[Column];
+
+Record:
+    'record' table=[Table] '{' assignments*=FieldAssignment '}';
+
+FieldAssignment:
+    column=[Column] '=' value=Value;
+
+Value:
+    BoolValue | STRICTFLOAT | INT | STRING;
+
+BoolValue:
+    value=BoolToken;
+
+BoolToken:
+    'true' | 'false';
+
+Comment:
+    /\/\/.*$/ | /#.*$/;

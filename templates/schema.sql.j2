@@ -1,0 +1,10 @@
+-- Generated ANSI SQL:2023 schema and data.
+
+{% for table in tables %}CREATE TABLE {{ table["name"] }} (
+{% for column in table["columns"] %}    {{ column["name"] }} {{ column["type"] }}{% if column["primary"] %} PRIMARY KEY{% endif %}{% if column["required"] and not column["primary"] %} NOT NULL{% endif %}{% if not loop.last or table["foreign_keys"] %},{% endif %}
+{% endfor %}{% for foreign_key in table["foreign_keys"] %}    FOREIGN KEY ({{ foreign_key["column"] }}) REFERENCES {{ foreign_key["table"] }}({{ foreign_key["target_column"] }}){% if not loop.last %},{% endif %}
+{% endfor %});
+{% endfor %}
+{% for group in record_groups %}{% for record in group["records"] %}INSERT INTO {{ group["table"] }} ({% for value in record["values"] %}{{ value["column"] }}{% if not loop.last %}, {% endif %}{% endfor %})
+VALUES ({% for value in record["values"] %}{{ value["value"] | sql_literal }}{% if not loop.last %}, {% endif %}{% endfor %});
+{% endfor %}{% endfor %}

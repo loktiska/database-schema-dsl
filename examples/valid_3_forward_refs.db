@@ -1,0 +1,20 @@
+record Enrollment {
+    id = 1
+    studentId = 7
+}
+
+record Student {
+    id = 7
+    name = "Lin"
+}
+
+table Enrollment {
+    id: int primary
+    studentId: int required
+    foreign studentId -> Student.id
+}
+
+table Student {
+    id: int primary
+    name: string required
+}

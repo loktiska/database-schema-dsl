@@ -1,0 +1,14 @@
+table Customer {
+    customerOnly: int primary
+}
+
+table Invoice {
+    id: int primary
+    amount: float required
+}
+
+record Invoice {
+    id = 1
+    customerOnly = 42
+    amount = 12.5
+}

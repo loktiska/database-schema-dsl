@@ -1,0 +1,35 @@
+table Customer {
+    id: int primary
+    name: string required
+}
+
+table Product {
+    id: int primary
+    name: string required
+    price: float required
+}
+
+table Order {
+    id: int primary
+    customerId: int required
+    productId: int required
+    foreign customerId -> Customer.id
+    foreign productId -> Product.id
+}
+
+record Customer {
+    id = 1
+    name = "Ada"
+}
+
+record Product {
+    id = 10
+    name = "Compiler book"
+    price = 42.5
+}
+
+record Order {
+    id = 100
+    customerId = 1
+    productId = 10
+}

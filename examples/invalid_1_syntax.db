@@ -1,0 +1,3 @@
+table Broken {
+    id int primary
+}

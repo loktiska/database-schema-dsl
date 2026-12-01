@@ -1,0 +1,21 @@
+# A single table using every primitive type.
+table Person {
+    id: int primary
+    name: string required
+    score: float optional
+    active: bool
+}
+
+record Person {
+    id = 1
+    name = "Ada"
+    score = 98.5
+    active = true
+}
+
+record Person {
+    id = 2
+    name = "Grace"
+    score = 100.0
+    active = false
+}

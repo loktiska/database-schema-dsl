@@ -1,0 +1,20 @@
+table Customer {
+    id: int primary
+    name: string required
+}
+
+table Purchase {
+    id: int primary
+    customerId: int required
+    foreign customerId -> Customer.id
+}
+
+record Customer {
+    id = 1
+    name = "Existing"
+}
+
+record Purchase {
+    id = 10
+    customerId = 999
+}
